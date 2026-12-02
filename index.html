@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinh Hoa Quà Huế - Cửa Hàng Đặc Sản & Thủ Công Mỹ Nghệ Cố Đô</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-hue-cream text-hue-ink font-sans antialiased selection:bg-hue-purple selection:text-white overflow-x-hidden">
+
+    
+    <header class="sticky top-0 z-40 bg-hue-purple text-white shadow-imperial border-b-2 border-hue-gold">
+        <!-- Dải thông báo ưu đãi thương mại -->
+        <div class="bg-hue-purpleDark text-hue-goldLight text-xs py-1.5 px-4 text-center tracking-wide border-b border-white/10">
+            <span>🎁 Đặc sản Tiến Vua chính gốc Cố đô Huế — Nhập mã <strong class="text-white underline">HUECODO10</strong> giảm ngay 10% hoặc <strong class="text-white underline">FREESHIP</strong> miễn phí vận chuyển</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex items-center justify-between h-20 gap-3">
+                
+                <!-- BÊN TRÁI: LOGO CỬA HÀNG -->
+                <a href="#cua-hang-dac-san" onclick="applyShopFilter('all', false)" class="flex items-center gap-3 group shrink-0 focus:outline-none">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-hue-gold to-amber-700 p-0.5 shadow-gold flex items-center justify-center transform group-hover:scale-105 transition">
+                        <div class="w-full h-full bg-hue-purpleDark rounded-[10px] flex items-center justify-center">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-hue-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M8 52H56M14 52V34H50V52M22 52V40C22 36.6863 24.6863 34 28 34H36C39.3137 34 42 36.6863 42 40V52" stroke-linecap="round"/>
+                                <path d="M10 34L32 20L54 34" stroke-linejoin="round"/>
+                                <path d="M18 25L32 14L46 25" stroke-linejoin="round"/>
+                                <circle cx="32" cy="9" r="3" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg sm:text-2xl tracking-wider text-hue-goldLight block leading-none">QUÀ CỐ ĐÔ</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-amber-100/80 block mt-1">Đặc Sản & Mỹ Nghệ Huế</span>
+                    </div>
+                </a>
+
+                <!-- Ở GIỮA: 3 DANH MỤC SẢN PHẨM CHÍNH (SLIDE 1 & 3) -->
+                <nav class="hidden lg:flex items-center space-x-1 h-full" id="desktop-nav">
+                    <div class="nav-item h-full flex items-center" data-menu="do-an">
+                        <button type="button" onclick="applyShopFilter('do-an')" class="px-4 py-2.5 rounded-xl text-sm font-bold tracking-wider uppercase flex items-center gap-1.5 hover:bg-white/10 hover:text-hue-goldLight transition cursor-pointer">
+                            <span>ĐỒ ĂN</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-hue-goldLight transition-transform duration-200"></i>
+                        </button>
+                    </div>
+
+                    <div class="nav-item h-full flex items-center" data-menu="do-luu-niem">
+                        <button type="button" onclick="applyShopFilter('do-luu-niem')" class="px-4 py-2.5 rounded-xl text-sm font-bold tracking-wider uppercase flex items-center gap-1.5 hover:bg-white/10 hover:text-hue-goldLight transition cursor-pointer">
+                            <span>ĐỒ LƯU NIỆM</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-hue-goldLight transition-transform duration-200"></i>
+                        </button>
+                    </div>
+
+                    <div class="nav-item h-full flex items-center" data-menu="do-trang-tri">
+                        <button type="button" onclick="applyShopFilter('do-trang-tri')" class="px-4 py-2.5 rounded-xl text-sm font-bold tracking-wider uppercase flex items-center gap-1.5 hover:bg-white/10 hover:text-hue-goldLight transition cursor-pointer">
+                            <span>ĐỒ TRANG TRÍ</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-hue-goldLight transition-transform duration-200"></i>
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- THANH TÌM KIẾM TRỰC TIẾP TRÊN HEADER -->
+                <div class="hidden md:flex items-center flex-1 max-w-xs xl:max-w-sm">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="w-4 h-4 text-hue-goldLight absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="header-search-input" oninput="handleLiveSearch(this.value)" placeholder="Tìm mè xửng, mắm tôm chua, trúc chỉ, nón bài thơ..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 focus:bg-white focus:text-hue-ink text-white placeholder-amber-100/70 focus:placeholder-gray-400 text-xs sm:text-sm border border-hue-gold/30 focus:border-hue-gold outline-none transition">
+                    </div>
+                </div>
+
+                <!-- BÊN PHẢI: TÌM KIẾM MOBILE, GIỎ HÀNG, ĐƠN MUA, ĐĂNG NHẬP -->
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <button type="button" onclick="toggleSearchModal()" aria-label="Tìm kiếm" class="md:hidden p-2.5 rounded-xl bg-white/10 hover:bg-hue-gold hover:text-hue-purpleDark text-white transition cursor-pointer">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Giỏ hàng -->
+                    <button type="button" onclick="toggleCartDrawer()" aria-label="Giỏ hàng" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-hue-gold hover:text-hue-purpleDark text-white transition cursor-pointer">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-hue-red text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-hue-purple shadow">0</span>
+                    </button>
+
+                    <!-- Đơn mua của tôi (Có badge đếm tổng số đơn) -->
+                    <button type="button" onclick="openOrdersHistoryModal('all')" title="Đơn mua của tôi" class="relative flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-semibold transition cursor-pointer">
+                        <i data-lucide="receipt" class="w-4 h-4 text-hue-goldLight"></i>
+                        <span class="hidden sm:inline">Đơn mua</span>
+                        <span id="orders-badge" class="bg-hue-shopee text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+
+                    <!-- Đăng nhập (Slide 2) -->
+                    <button type="button" onclick="openAuthModal()" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-hue-gold to-amber-600 hover:from-hue-goldLight hover:to-hue-gold text-hue-purpleDark font-bold text-xs sm:text-sm shadow-gold transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                        <span id="auth-header-text">Đăng nhập</span>
+                    </button>
+
+                    <!-- Menu Mobile -->
+                    <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== 2. MEGA MENU (BỐ CỤC SLIDE 3) ==================== -->
+            <div id="mega-menu-container" class="hidden lg:block absolute left-0 right-0 top-full pt-1 z-50 opacity-0 invisible pointer-events-none mega-menu-transition transform translate-y-2">
+                <div class="bg-white text-hue-ink rounded-2xl shadow-2xl border-2 border-hue-gold/50 overflow-hidden mx-4">
+                    <div class="grid grid-cols-12 min-h-[340px]">
+                        
+                        <!-- CỘT BÊN TRÁI (4/12): HÌNH ẢNH MINH HỌA MỤC ĐANG NHÌN + 2 NÚT "BÁN CHẠY" & "ƯU ĐÃI" Ở DƯỚI -->
+                        <div class="col-span-4 bg-gradient-to-b from-hue-purpleDark to-hue-purple p-5 text-white flex flex-col justify-between border-r border-hue-gold/30">
+                            <div>
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span id="mega-illust-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 text-hue-goldLight text-[11px] font-semibold uppercase tracking-wider border border-hue-gold/30">
+                                        <i data-lucide="image" class="w-3 h-3"></i> Minh họa danh mục
+                                    </span>
+                                </div>
+
+                                <!-- Khung hình ảnh minh họa thuần túy (KHÔNG gắn nút mua hàng) -->
+                                <div class="w-full h-44 rounded-xl overflow-hidden border-2 border-hue-gold/60 shadow-md bg-hue-purpleDark relative">
+                                    <img id="mega-illust-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" alt="Hình ảnh minh họa danh mục Huế" onerror="this.src='https://placehold.co/600x400/2D142A/E5C158?text=Dac+San+Co+Do+Hue'" class="w-full h-full object-cover transition-all duration-300">
+                                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-3">
+                                        <h4 id="mega-illust-title" class="font-serif font-bold text-base text-hue-goldLight leading-tight">Đặc Sản Ẩm Thực Cố Đô</h4>
+                                    </div>
+                                </div>
+
+                                <!-- Mô tả ngắn gọn về nhóm/món đang trỏ chuột -->
+                                <p id="mega-illust-caption" class="text-xs text-amber-100/85 mt-2.5 leading-relaxed line-clamp-2">
+                                    Tinh hoa bánh kẹo, mứt tiến vua được chế biến thủ công theo bí quyết truyền thống xứ Huế.
+                                </p>
+                            </div>
+
+                            <!-- NGAY DƯỚI HÌNH ẢNH LÀ 2 MỤC "BÁN CHẠY" VÀ "ƯU ĐÃI" (SLIDE 3) -->
+                            <div class="grid grid-cols-2 gap-2.5 pt-3 mt-3 border-t border-white/15">
+                                <button type="button" onclick="navigateToSpecialFilter('ban-chay')" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-hue-gold to-amber-600 hover:from-hue-goldLight hover:to-hue-gold text-hue-purpleDark font-bold text-xs uppercase tracking-wider shadow-gold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="flame" class="w-4 h-4"></i>
+                                    <span>Bán chạy</span>
+                                </button>
+                                <button type="button" onclick="navigateToSpecialFilter('uu-dai')" class="py-2.5 px-3 rounded-xl bg-hue-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider border border-amber-300/40 shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="percent" class="w-4 h-4 text-hue-goldLight"></i>
+                                    <span>Ưu đãi</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- CỘT BÊN PHẢI (8/12): PHÂN NHÓM MẶT HÀNG (SLIDE 3) -->
+                        <div id="mega-columns-content" class="col-span-8 p-6 grid grid-cols-2 gap-8 bg-hue-cream/60">
+                            <!-- Nội dung render động bằng JS khi di chuột qua ĐỒ ĂN / ĐỒ LƯU NIỆM / ĐỒ TRANG TRÍ -->
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-hue-purpleDark border-t border-hue-gold/30 px-4 py-4 space-y-2.5">
+            <button type="button" onclick="applyShopFilter('do-an'); toggleMobileMenu()" class="w-full text-left py-2.5 px-3.5 rounded-xl bg-white/5 text-hue-goldLight font-bold text-sm cursor-pointer">🍬 ĐỒ ĂN & BÁNH MỨT HUẾ</button>
+            <button type="button" onclick="applyShopFilter('do-luu-niem'); toggleMobileMenu()" class="w-full text-left py-2.5 px-3.5 rounded-xl bg-white/5 text-hue-goldLight font-bold text-sm cursor-pointer">👒 ĐỒ LƯU NIỆM CỐ ĐÔ</button>
+            <button type="button" onclick="applyShopFilter('do-trang-tri'); toggleMobileMenu()" class="w-full text-left py-2.5 px-3.5 rounded-xl bg-white/5 text-hue-goldLight font-bold text-sm cursor-pointer">🏮 ĐỒ TRANG TRÍ THỦ CÔNG</button>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="navigateToSpecialFilter('ban-chay'); toggleMobileMenu()" class="py-2.5 rounded-xl bg-hue-gold text-hue-purpleDark font-bold text-xs cursor-pointer">🔥 BÁN CHẠY</button>
+                <button type="button" onclick="navigateToSpecialFilter('uu-dai'); toggleMobileMenu()" class="py-2.5 rounded-xl bg-hue-red text-white font-bold text-xs cursor-pointer">🏷️ ƯU ĐÃI</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 3. HERO SLIDER - BANNER DI SẢN HUẾ LÀM ĐIỂM NHẤN ==================== -->
+    <section class="relative w-full h-[460px] sm:h-[540px] lg:h-[580px] overflow-hidden bg-hue-purpleDark">
+        <div id="hero-slides-container" class="w-full h-full relative">
+            <!-- Render bằng JS -->
+        </div>
+
+        <!-- Điều hướng trái/phải -->
+        <button type="button" onclick="prevSlide()" aria-label="Banner trước" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-hue-purpleDark/70 hover:bg-hue-gold text-white hover:text-hue-purpleDark border border-hue-gold/50 flex items-center justify-center backdrop-blur-sm transition shadow-lg cursor-pointer">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <button type="button" onclick="nextSlide()" aria-label="Banner tiếp" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-hue-purpleDark/70 hover:bg-hue-gold text-white hover:text-hue-purpleDark border border-hue-gold/50 flex items-center justify-center backdrop-blur-sm transition shadow-lg cursor-pointer">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Dots chỉ báo -->
+        <div id="hero-dots" class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-hue-purpleDark/65 px-4 py-2 rounded-full backdrop-blur-md border border-white/15">
+        </div>
+    </section>
+
+    <!-- ==================== DẢI CAM KẾT CHẤT LƯỢNG THƯƠNG MẠI ĐIỆN TỬ ==================== -->
+    <section class="bg-hue-purple text-white py-5 border-y-2 border-hue-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-hue-gold/20 border border-hue-gold flex items-center justify-center text-hue-goldLight shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-hue-goldLight text-xs sm:text-sm">100% Chính Gốc Xứ Huế</p>
+                    <p class="text-[11px] text-amber-100/80">Tuyển chọn từ nghệ nhân & lò truyền thống</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-hue-gold/20 border border-hue-gold flex items-center justify-center text-hue-goldLight shrink-0">
+                    <i data-lucide="gift" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-hue-goldLight text-xs sm:text-sm">Đóng Gói Quà Cung Đình</p>
+                    <p class="text-[11px] text-amber-100/80">Hộp sang trọng, chống sốc an toàn</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-hue-gold/20 border border-hue-gold flex items-center justify-center text-hue-goldLight shrink-0">
+                    <i data-lucide="truck" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-hue-goldLight text-xs sm:text-sm">Giao Hỏa Tốc Toàn Quốc</p>
+                    <p class="text-[11px] text-amber-100/80">Miễn phí ship đơn từ 300.000đ</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-hue-gold/20 border border-hue-gold flex items-center justify-center text-hue-goldLight shrink-0">
+                    <i data-lucide="refresh-ccw" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-hue-goldLight text-xs sm:text-sm">Đổi Trả Trong 7 Ngày</p>
+                    <p class="text-[11px] text-amber-100/80">Hoàn tiền 100% nếu lỗi vận chuyển</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. KHU VỰC CỬA HÀNG SẢN PHẨM CHÍNH ==================== -->
+    <main id="cua-hang-dac-san" class="py-12 sm:py-16 bg-hue-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Thanh tiêu đề & Bộ lọc danh mục chính (Chỉ gồm: Tất cả, Đồ Ăn, Đồ Lưu Niệm, Đồ Trang Trí) -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5 pb-6 border-b border-hue-gold/30">
+                <div>
+                    <span id="shop-section-eyebrow" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-hue-purple/10 text-hue-purple font-bold text-xs uppercase tracking-widest mb-2">
+                        <i data-lucide="store" class="w-3.5 h-3.5 text-hue-gold"></i> Gian Hàng Trực Tuyến
+                    </span>
+                    <h2 id="shop-section-title" class="font-serif text-3xl sm:text-4xl font-bold text-hue-purple">
+                        Tất Cả Đặc Sản & Quà Tặng Huế
+                    </h2>
+                    <p id="shop-section-subtitle" class="text-hue-ink/75 text-xs sm:text-sm mt-1.5">
+                        Khám phá trọn vẹn hương vị ẩm thực Tiến Vua và tinh hoa làng nghề thủ công Cố đô.
+                    </p>
+                </div>
+
+                <!-- Thanh bộ lọc danh mục chính -->
+                <div class="flex flex-wrap items-center gap-2" id="shop-filter-bar">
+                    <button type="button" onclick="applyShopFilter('all')" data-filter="all" class="shop-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-hue-purple text-hue-goldLight shadow transition cursor-pointer">
+                        Tất cả
+                    </button>
+                    <button type="button" onclick="applyShopFilter('do-an')" data-filter="do-an" class="shop-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-hue-ink hover:bg-hue-purple/10 border border-hue-gold/40 transition cursor-pointer">
+                        Đồ Ăn
+                    </button>
+                    <button type="button" onclick="applyShopFilter('do-luu-niem')" data-filter="do-luu-niem" class="shop-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-hue-ink hover:bg-hue-purple/10 border border-hue-gold/40 transition cursor-pointer">
+                        Đồ Lưu Niệm
+                    </button>
+                    <button type="button" onclick="applyShopFilter('do-trang-tri')" data-filter="do-trang-tri" class="shop-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-hue-ink hover:bg-hue-purple/10 border border-hue-gold/40 transition cursor-pointer">
+                        Đồ Trang Trí
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banner thông báo khi đang xem kết quả từ nút Bán chạy / Ưu đãi trên Mega Menu -->
+            <div id="special-filter-banner" class="hidden mb-6 p-3.5 sm:px-5 rounded-2xl bg-gradient-to-r from-hue-purple/10 via-hue-gold/15 to-hue-purple/10 border border-hue-gold/50 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                    <span id="special-filter-badge" class="px-2.5 py-1 rounded-lg bg-hue-purple text-hue-goldLight font-bold text-xs uppercase">Đang lọc</span>
+                    <span id="special-filter-desc" class="text-hue-ink font-medium">Đang hiển thị danh sách sản phẩm theo lựa chọn từ danh mục.</span>
+                </div>
+                <button type="button" onclick="applyShopFilter('all', false)" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-hue-purple text-hue-purple hover:text-hue-goldLight border border-hue-gold/50 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Quay lại Tất cả
+                </button>
+            </div>
+
+            <!-- Thanh trạng thái kết quả & sắp xếp -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 text-xs sm:text-sm">
+                <p class="text-hue-ink/80">Hiển thị <strong id="product-count" class="text-hue-purple">0</strong> sản phẩm phù hợp</p>
+                <div class="flex items-center gap-2">
+                    <label for="sort-select" class="text-hue-ink/70">Sắp xếp:</label>
+                    <select id="sort-select" onchange="handleSortChange(this.value)" class="px-3 py-1.5 rounded-xl bg-white border border-hue-gold/40 text-hue-ink font-medium outline-none focus:border-hue-purple cursor-pointer">
+                        <option value="default">Nổi bật nhất</option>
+                        <option value="bestseller">Lượt mua cao nhất</option>
+                        <option value="price-asc">Giá: Thấp đến Cao</option>
+                        <option value="price-desc">Giá: Cao đến Thấp</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Lưới hiển thị sản phẩm -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Render bằng JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== 5. BANNER DI SẢN CHUYỂN TIẾP GIỮA TRANG (ĐIỂM NHẤN THỊ GIÁC) ==================== -->
+    <section class="relative py-16 sm:py-20 overflow-hidden bg-hue-purpleDark border-y-2 border-hue-gold">
+        <img src="https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=1600&q=80" alt="Chùa Thiên Mụ và Sông Hương Huế" onerror="this.src='https://placehold.co/1600x500/2D142A/E5C158?text=Di+San+Co+Do+Hue'" class="absolute inset-0 w-full h-full object-cover opacity-35">
+        <div class="absolute inset-0 bg-gradient-to-r from-hue-purpleDark/95 via-hue-purpleDark/80 to-hue-purpleDark/65"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl text-white space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-hue-gold/20 border border-hue-gold text-hue-goldLight text-xs font-bold uppercase tracking-widest">
+                    <i data-lucide="crown" class="w-3.5 h-3.5"></i> Tinh Hoa Quà Biếu Hoàng Gia
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+                    Mang Hương Vị Di Sản Cố Đô Về Trong Từng Hộp Quà
+                </h2>
+                <p class="text-amber-100/85 text-sm sm:text-base leading-relaxed">
+                    Lấy cảm hứng từ vẻ đẹp trầm mặc của Đại Nội, Lăng Khải Định và dòng Hương Giang thơ mộng, mỗi thức quà Huế đều được chăm chút tỉ mỉ để làm quà biếu sang trọng, trọn vẹn nghĩa tình.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                <button type="button" onclick="navigateToSpecialFilter('ban-chay')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-hue-gold to-amber-600 hover:from-hue-goldLight hover:to-hue-gold text-hue-purpleDark font-bold text-sm shadow-gold transition flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="flame" class="w-4 h-4"></i> Xem Top Bán Chạy
+                </button>
+                <button type="button" onclick="navigateToSpecialFilter('uu-dai')" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-hue-gold/60 font-bold text-sm backdrop-blur-sm transition flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="tag" class="w-4 h-4 text-hue-goldLight"></i> Săn Deal Ưu Đãi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. FOOTER - THÔNG TIN CƠ BẢN CỦA TRANG & MẠNG XÃ HỘI (SLIDE 1) ==================== -->
+    <footer class="bg-hue-purpleDark text-amber-100/85">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                
+                <!-- Thông tin cơ bản của trang -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-hue-gold flex items-center justify-center text-hue-purpleDark font-serif font-bold text-xl">
+                            Q
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-hue-goldLight tracking-wide">QUÀ CỐ ĐÔ — ĐẶC SẢN XỨ HUẾ</h3>
+                            <p class="text-xs text-amber-200/70 uppercase tracking-widest">Hệ thống phân phối đặc sản & quà lưu niệm Huế</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed text-amber-100/80 max-w-xl">
+                        Chuyên cung cấp các dòng bánh kẹo truyền thống, mứt tiến vua, trà cung đình, nón lá bài thơ và đồ thủ công mỹ nghệ từ các làng nghề nổi tiếng tại Thành phố Huế.
+                    </p>
+                    <div class="space-y-2 text-sm pt-1">
+                        <p class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-hue-gold shrink-0"></i> Showroom: Số 23 Lê Lợi, Phường Vĩnh Ninh, TP. Huế</p>
+                        <p class="flex items-center gap-2.5"><i data-lucide="phone" class="w-4 h-4 text-hue-gold shrink-0"></i> Hotline đặt hàng: <strong class="text-white">0234 382 6868</strong></p>
+                        <p class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-hue-gold shrink-0"></i> Email: cskh@quacodohue.vn</p>
+                    </div>
+                </div>
+
+                <!-- Danh mục mua sắm -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-hue-goldLight mb-4">Danh Mục Sản Phẩm</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button type="button" onclick="applyShopFilter('do-an')" class="hover:text-hue-goldLight transition flex items-center gap-2 cursor-pointer"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-hue-gold"></i> Đồ ăn & Bánh kẹo Huế</button></li>
+                        <li><button type="button" onclick="applyShopFilter('do-luu-niem')" class="hover:text-hue-goldLight transition flex items-center gap-2 cursor-pointer"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-hue-gold"></i> Đồ lưu niệm Cố đô</button></li>
+                        <li><button type="button" onclick="applyShopFilter('do-trang-tri')" class="hover:text-hue-goldLight transition flex items-center gap-2 cursor-pointer"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-hue-gold"></i> Đồ trang trí làng nghề</button></li>
+                        <li><button type="button" onclick="navigateToSpecialFilter('ban-chay')" class="hover:text-hue-goldLight transition flex items-center gap-2 cursor-pointer"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-hue-gold"></i> Sản phẩm Bán chạy nhất</button></li>
+                        <li><button type="button" onclick="navigateToSpecialFilter('uu-dai')" class="hover:text-hue-goldLight transition flex items-center gap-2 cursor-pointer"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-hue-gold"></i> Chương trình Ưu đãi</button></li>
+                    </ul>
+                </div>
+
+                <!-- Logo các mạng xã hội dẫn tới trang XH (Slide 1) -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-hue-goldLight mb-4">Kết Nối Với Chúng Tôi</h4>
+                    <p class="text-xs text-amber-100/75 mb-4">Theo dõi kênh chính thức để nhận mã giảm giá và thông báo đợt hàng mới:</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 hover:bg-hue-gold hover:text-hue-purpleDark border border-white/10 transition group">
+                            <i data-lucide="facebook" class="w-5 h-5 text-hue-goldLight group-hover:text-hue-purpleDark"></i>
+                            <span class="text-xs font-semibold">Facebook</span>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 hover:bg-hue-gold hover:text-hue-purpleDark border border-white/10 transition group">
+                            <i data-lucide="instagram" class="w-5 h-5 text-hue-goldLight group-hover:text-hue-purpleDark"></i>
+                            <span class="text-xs font-semibold">Instagram</span>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 hover:bg-hue-gold hover:text-hue-purpleDark border border-white/10 transition group">
+                            <i data-lucide="youtube" class="w-5 h-5 text-hue-goldLight group-hover:text-hue-purpleDark"></i>
+                            <span class="text-xs font-semibold">YouTube</span>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 hover:bg-hue-gold hover:text-hue-purpleDark border border-white/10 transition group">
+                            <svg class="w-5 h-5 text-hue-goldLight group-hover:text-hue-purpleDark fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            <span class="text-xs font-semibold">TikTok</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-amber-100/60 gap-4">
+                <p>© 2026 Quà Cố Đô Huế. Chuyên cung cấp đặc sản & quà tặng xứ Huế chính gốc.</p>
+                <div class="flex gap-4">
+                    <span>Chính sách bảo mật</span>
+                    <span>•</span>
+                    <span>Vận chuyển & Thanh toán</span>
+                    <span>•</span>
+                    <span>Cam kết chất lượng</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL ĐĂNG NHẬP / ĐĂNG KÝ (BỐ CỤC SLIDE 2) ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-hue-cream w-full max-w-md rounded-2xl shadow-2xl border-2 border-hue-gold overflow-hidden relative animate-fadeIn">
+            <div class="bg-hue-purple px-6 py-5 text-center relative border-b-2 border-hue-gold">
+                <button type="button" onclick="closeAuthModal()" aria-label="Đóng" class="absolute right-4 top-4 text-amber-200 hover:text-white p-1 rounded-lg bg-white/10 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="w-12 h-12 rounded-full bg-hue-gold/20 border border-hue-gold mx-auto flex items-center justify-center text-hue-goldLight mb-2">
+                    <i data-lucide="crown" class="w-6 h-6"></i>
+                </div>
+                <h3 id="auth-modal-title" class="font-serif text-2xl font-bold text-hue-goldLight tracking-wider uppercase">ĐĂNG NHẬP</h3>
+                <p id="auth-modal-subtitle" class="text-xs text-amber-100/85 mt-1">Đăng nhập vào tài khoản của bạn</p>
+            </div>
+
+            <!-- Form Đăng nhập (Slide 2) -->
+            <form id="login-form" onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-hue-purple mb-1.5">TÀI KHOẢN</label>
+                    <div class="relative">
+                        <i data-lucide="user" class="w-4 h-4 text-hue-purple/60 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="login-username" required placeholder="Nhập tên tài khoản hoặc email..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-hue-gold/50 focus:border-hue-purple focus:ring-2 focus:ring-hue-purple/20 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-hue-purple mb-1.5">MẬT KHẨU</label>
+                    <div class="relative">
+                        <i data-lucide="lock" class="w-4 h-4 text-hue-purple/60 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="password" id="login-password" required placeholder="Nhập mật khẩu..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-hue-gold/50 focus:border-hue-purple focus:ring-2 focus:ring-hue-purple/20 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs pt-1">
+                    <label class="flex items-center gap-2 cursor-pointer select-none text-hue-ink/80">
+                        <input type="checkbox" checked class="rounded border-hue-gold text-hue-purple focus:ring-hue-purple w-4 h-4">
+                        <span>Ghi nhớ đăng nhập</span>
+                    </label>
+                    <button type="button" onclick="showToast('Mã đặt lại mật khẩu đã được gửi tới email của bạn!')" class="text-hue-purple font-semibold hover:underline cursor-pointer">
+                        Quên mk?
+                    </button>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-hue-purple to-hue-purpleLight hover:from-hue-purpleDark hover:to-hue-purple text-hue-goldLight font-bold text-sm uppercase tracking-wider shadow-imperial transition cursor-pointer">
+                    ĐĂNG NHẬP
+                </button>
+
+                <div class="text-center text-xs text-hue-ink/80 pt-2 border-t border-hue-gold/20">
+                    Chưa có tài khoản. 
+                    <button type="button" onclick="switchAuthTab('register')" class="text-hue-purple font-bold hover:underline ml-1 cursor-pointer">
+                        Đăng kí
+                    </button>
+                </div>
+            </form>
+
+            <!-- Form Đăng ký -->
+            <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-hue-purple mb-1.5">HỌ VÀ TÊN</label>
+                    <input type="text" id="reg-fullname" required placeholder="Nguyễn Văn A" class="w-full px-4 py-2.5 rounded-xl bg-white border border-hue-gold/50 focus:border-hue-purple outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-hue-purple mb-1.5">TÀI KHOẢN / EMAIL</label>
+                    <input type="text" required placeholder="Nhập tên tài khoản..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-hue-gold/50 focus:border-hue-purple outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-hue-purple mb-1.5">MẬT KHẨU</label>
+                    <input type="password" required placeholder="Tạo mật khẩu..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-hue-gold/50 focus:border-hue-purple outline-none text-sm">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-hue-gold to-amber-600 text-hue-purpleDark font-bold text-sm uppercase tracking-wider shadow-gold transition cursor-pointer">
+                    ĐĂNG KÍ TÀI KHOẢN
+                </button>
+                <div class="text-center text-xs text-hue-ink/80 pt-2 border-t border-hue-gold/20">
+                    Đã có tài khoản? 
+                    <button type="button" onclick="switchAuthTab('login')" class="text-hue-purple font-bold hover:underline ml-1 cursor-pointer">
+                        Đăng nhập ngay
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CHI TIẾT SẢN PHẨM ==================== -->
+    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-hue-cream w-full max-w-2xl rounded-2xl shadow-2xl border-2 border-hue-gold overflow-hidden relative max-h-[92vh] flex flex-col animate-fadeIn">
+            <button type="button" onclick="closeProductModal()" aria-label="Đóng" class="absolute right-4 top-4 z-10 w-9 h-9 rounded-full bg-hue-purpleDark/80 text-white hover:bg-hue-gold hover:text-hue-purpleDark flex items-center justify-center transition cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="product-detail-body" class="overflow-y-auto">
+                <!-- Render bằng JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL THANH TOÁN CHUẨN SHOPEE ==================== -->
+    <div id="shopee-checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-2 sm:p-4">
+        <div class="bg-[#F5F5F5] w-full max-w-4xl rounded-2xl shadow-2xl border-2 border-hue-gold overflow-hidden flex flex-col max-h-[94vh] animate-fadeIn">
+            
+            <!-- Header Trang Thanh Toán -->
+            <div class="bg-hue-purple text-white px-5 py-4 flex items-center justify-between border-b-2 border-hue-gold shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-hue-gold text-hue-purpleDark flex items-center justify-center font-serif font-bold text-lg shadow">
+                        Q
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-hue-goldLight">Quà Cố Đô</h3>
+                        <span class="text-white/40">|</span>
+                        <span class="text-sm sm:text-base font-semibold text-white">Thanh Toán Đơn Hàng</span>
+                    </div>
+                </div>
+                <button type="button" onclick="closeShopeeCheckout()" aria-label="Đóng thanh toán" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Nội dung cuộn của Trang Thanh Toán -->
+            <div class="overflow-y-auto p-3 sm:p-5 space-y-3.5 text-hue-ink">
+
+                <!-- KHỐI A: ĐỊA CHỈ NHẬN HÀNG (Viền sọc thư tín kiểu Shopee) -->
+                <div class="bg-white rounded-xl shadow-xs overflow-hidden border border-gray-200">
+                    <div class="h-1 w-full bg-[repeating-linear-gradient(45deg,#A62626,#A62626_18px,#fff_18px,#fff_36px,#C59B27_36px,#C59B27_54px,#fff_54px,#fff_72px)]"></div>
+                    <div class="p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h4 class="text-hue-red font-bold text-sm sm:text-base flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i> Địa Chỉ Nhận Hàng
+                            </h4>
+                            <button type="button" onclick="toggleAddressEditor()" id="btn-edit-address" class="text-xs sm:text-sm font-semibold text-blue-600 hover:underline cursor-pointer">
+                                Thay đổi
+                            </button>
+                        </div>
+
+                        <!-- Chế độ hiển thị địa chỉ mặc định -->
+                        <div id="address-display-view" class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+                            <div class="font-bold text-hue-ink shrink-0">
+                                <span id="disp-recipient-name">Nguyễn Minh Anh</span> (<span id="disp-recipient-phone">0905 678 910</span>)
+                            </div>
+                            <div class="text-gray-700" id="disp-recipient-fulladdr">
+                                Số 45 Đường Lê Lợi, Phường Vĩnh Ninh, Thành phố Huế, Thừa Thiên Huế
+                            </div>
+                            <span class="inline-block w-fit px-2 py-0.5 rounded border border-hue-red text-hue-red text-[11px] font-medium shrink-0">Mặc định</span>
+                        </div>
+
+                        <!-- Form chỉnh sửa địa chỉ giao hàng -->
+                        <div id="address-edit-form" class="hidden mt-3 pt-3 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div>
+                                <label class="block text-gray-600 font-medium mb-1">Họ và tên người nhận *</label>
+                                <input type="text" id="input-addr-name" value="Nguyễn Minh Anh" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-hue-purple outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 font-medium mb-1">Số điện thoại *</label>
+                                <input type="tel" id="input-addr-phone" value="0905 678 910" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-hue-purple outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 font-medium mb-1">Tỉnh / Thành phố *</label>
+                                <input type="text" id="input-addr-province" value="Thừa Thiên Huế" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-hue-purple outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 font-medium mb-1">Quận / Huyện *</label>
+                                <input type="text" id="input-addr-district" value="Thành phố Huế" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-hue-purple outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 font-medium mb-1">Phường / Xã *</label>
+                                <input type="text" id="input-addr-ward" value="Phường Vĩnh Ninh" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-hue-purple outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 font-medium mb-1">Địa chỉ cụ thể (Số nhà, tên đường) *</label>
+                                <input type="text" id="input-addr-street" value="Số 45 Đường Lê Lợi" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-hue-purple outline-none">
+                            </div>
+                            <div class="sm:col-span-2 flex justify-end gap-2 pt-1">
+                                <button type="button" onclick="toggleAddressEditor()" class="px-4 py-1.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 text-xs font-semibold cursor-pointer">Hủy</button>
+                                <button type="button" onclick="saveRecipientAddress()" class="px-4 py-1.5 rounded-lg bg-hue-purple text-hue-goldLight text-xs font-bold cursor-pointer">Lưu địa chỉ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KHỐI B: DANH SÁCH SẢN PHẨM ĐẶT MUA -->
+                <div class="bg-white rounded-xl shadow-xs p-4 sm:p-5 border border-gray-200">
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-gray-100">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-hue-red text-white text-[10px] font-bold uppercase">Yêu thích+</span>
+                            <span class="font-bold text-sm text-hue-purple">Quà Cố Đô - Gian Hàng Chính Hãng Huế</span>
+                        </div>
+                        <span class="hidden sm:inline text-xs text-gray-400">Đơn giá &bull; Số lượng &bull; Thành tiền</span>
+                    </div>
+
+                    <div id="checkout-items-list" class="divide-y divide-gray-100">
+                        <!-- Render bằng JS -->
+                    </div>
+
+                    <!-- Lời nhắn cho người bán & Phương thức vận chuyển -->
+                    <div class="mt-4 pt-4 border-t border-dashed border-gray-200 grid grid-cols-1 lg:grid-cols-12 gap-4 bg-[#FAFDFF] p-3.5 rounded-xl">
+                        <!-- Lời nhắn -->
+                        <div class="lg:col-span-5 flex flex-col justify-center">
+                            <label for="checkout-seller-note" class="text-xs font-semibold text-gray-600 mb-1.5 flex items-center gap-1.5">
+                                <i data-lucide="message-square-plus" class="w-3.5 h-3.5 text-hue-purple"></i> Lời nhắn cho Người bán:
+                            </label>
+                            <input type="text" id="checkout-seller-note" placeholder="Lưu ý cho shop (VD: Đóng gói quà biếu, kèm thiệp chúc...)" class="w-full px-3 py-2 rounded-lg bg-white border border-gray-300 focus:border-hue-purple text-xs outline-none">
+                        </div>
+
+                        <!-- KHỐI C: PHƯƠNG THỨC VẬN CHUYỂN -->
+                        <div class="lg:col-span-7 lg:border-l lg:border-gray-200 lg:pl-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
+                                    <i data-lucide="truck" class="w-4 h-4"></i> Phương thức vận chuyển:
+                                </span>
+                                <span class="text-[11px] text-gray-500">Đồng kiểm khi nhận hàng</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="shipping-methods-group">
+                                <label class="cursor-pointer border rounded-xl p-2.5 flex flex-col justify-between transition bg-white border-hue-purple ring-1 ring-hue-purple">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-xs text-hue-ink">Nhanh</span>
+                                        <input type="radio" name="shipping_method" value="fast" data-fee="30000" checked onchange="selectShippingMethod(this)" class="accent-hue-purple">
+                                    </div>
+                                    <span class="text-[11px] text-gray-500 mt-0.5">GHN / SPX Express</span>
+                                    <span class="font-bold text-xs text-hue-purple mt-1">30.000đ</span>
+                                </label>
+
+                                <label class="cursor-pointer border border-gray-200 rounded-xl p-2.5 flex flex-col justify-between transition bg-white hover:border-hue-gold">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-xs text-hue-ink">Hỏa tốc Huế</span>
+                                        <input type="radio" name="shipping_method" value="express" data-fee="45000" onchange="selectShippingMethod(this)" class="accent-hue-purple">
+                                    </div>
+                                    <span class="text-[11px] text-gray-500 mt-0.5">Nhận trong 2 giờ nội thành</span>
+                                    <span class="font-bold text-xs text-hue-purple mt-1">45.000đ</span>
+                                </label>
+
+                                <label class="cursor-pointer border border-gray-200 rounded-xl p-2.5 flex flex-col justify-between transition bg-white hover:border-hue-gold">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-xs text-hue-ink">Tiết kiệm</span>
+                                        <input type="radio" name="shipping_method" value="economy" data-fee="18000" onchange="selectShippingMethod(this)" class="accent-hue-purple">
+                                    </div>
+                                    <span class="text-[11px] text-gray-500 mt-0.5">Giao tiêu chuẩn 3-5 ngày</span>
+                                    <span class="font-bold text-xs text-hue-purple mt-1">18.000đ</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KHỐI D: VOUCHER CỦA SHOP / MÃ GIẢM GIÁ -->
+                <div class="bg-white rounded-xl shadow-xs p-4 sm:p-5 border border-gray-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="ticket" class="w-5 h-5 text-hue-red"></i>
+                            <span class="font-bold text-sm text-hue-ink">Quà Cố Đô Voucher</span>
+                            <span id="applied-voucher-tag" class="hidden px-2.5 py-0.5 rounded bg-hue-red/10 border border-hue-red text-hue-red text-xs font-bold"></span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="text" id="checkout-voucher-input" placeholder="Nhập mã: HUECODO10 hoặc FREESHIP" class="px-3 py-1.5 rounded-lg border border-gray-300 focus:border-hue-purple text-xs uppercase outline-none w-56">
+                            <button type="button" onclick="applyCheckoutVoucherCode()" class="px-3.5 py-1.5 rounded-lg bg-hue-purple hover:bg-hue-purpleDark text-hue-goldLight text-xs font-bold transition cursor-pointer">
+                                Áp dụng
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gợi ý chọn nhanh Voucher kiểu Shopee -->
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <button type="button" onclick="quickSelectVoucher('HUECODO10')" id="btn-voucher-HUECODO10" class="px-3 py-1.5 rounded-lg border border-dashed border-hue-red bg-red-50/60 hover:bg-red-50 text-hue-red text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                            <i data-lucide="percent" class="w-3.5 h-3.5"></i> Mã HUECODO10 (Giảm 10% đơn hàng)
+                        </button>
+                        <button type="button" onclick="quickSelectVoucher('FREESHIP')" id="btn-voucher-FREESHIP" class="px-3 py-1.5 rounded-lg border border-dashed border-emerald-600 bg-emerald-50/60 hover:bg-emerald-50 text-emerald-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                            <i data-lucide="truck" class="w-3.5 h-3.5"></i> Mã FREESHIP (Giảm tối đa 30.000đ phí ship)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KHỐI E: PHƯƠNG THỨC THANH TOÁN CHUẨN SHOPEE -->
+                <div class="bg-white rounded-xl shadow-xs p-4 sm:p-5 border border-gray-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                        <h4 class="font-bold text-sm sm:text-base text-hue-ink flex items-center gap-2">
+                            <i data-lucide="wallet" class="w-4 h-4 text-hue-purple"></i> Phương Thức Thanh Toán
+                        </h4>
+                        <span class="text-xs text-gray-500">Bảo mật giao dịch 100%</span>
+                    </div>
+
+                    <!-- 4 lựa chọn phương thức thanh toán -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="payment-methods-tabs">
+                        <button type="button" onclick="selectPaymentMethod('cod')" data-pay="cod" class="pay-method-btn p-3 rounded-xl border-2 border-hue-red bg-red-50/40 text-left transition flex items-start gap-2.5 cursor-pointer">
+                            <i data-lucide="banknote" class="w-5 h-5 text-hue-red shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-xs text-hue-ink block">Thanh toán khi nhận hàng</span>
+                                <span class="text-[11px] text-gray-500">Tiền mặt (COD)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectPaymentMethod('ewallet')" data-pay="ewallet" class="pay-method-btn p-3 rounded-xl border border-gray-200 hover:border-hue-gold bg-white text-left transition flex items-start gap-2.5 cursor-pointer">
+                            <i data-lucide="smartphone" class="w-5 h-5 text-pink-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-xs text-hue-ink block">Ví điện tử</span>
+                                <span class="text-[11px] text-gray-500">MoMo / ZaloPay / VNPay</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectPaymentMethod('vietqr')" data-pay="vietqr" class="pay-method-btn p-3 rounded-xl border border-gray-200 hover:border-hue-gold bg-white text-left transition flex items-start gap-2.5 cursor-pointer">
+                            <i data-lucide="qr-code" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-xs text-hue-ink block">Chuyển khoản VietQR</span>
+                                <span class="text-[11px] text-gray-500">Quét mã QR ngân hàng 24/7</span>
+                            </div>
+                        </button>
+
+                        <button type="button" onclick="selectPaymentMethod('card')" data-pay="card" class="pay-method-btn p-3 rounded-xl border border-gray-200 hover:border-hue-gold bg-white text-left transition flex items-start gap-2.5 cursor-pointer">
+                            <i data-lucide="credit-card" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-xs text-hue-ink block">Thẻ Tín dụng / Ghi nợ</span>
+                                <span class="text-[11px] text-gray-500">Visa / Mastercard / JCB</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Khung chi tiết động theo phương thức thanh toán được chọn -->
+                    <div id="payment-method-details" class="p-4 rounded-xl bg-hue-cream/80 border border-hue-gold/30 text-xs sm:text-sm">
+                        <!-- Render bằng JS -->
+                    </div>
+
+                    <!-- KHỐI F: CHI TIẾT THANH TOÁN -->
+                    <div class="pt-4 border-t border-gray-200 flex flex-col items-end space-y-2 text-xs sm:text-sm">
+                        <div class="w-full sm:w-80 flex justify-between text-gray-600">
+                            <span>Tổng tiền hàng:</span>
+                            <span id="chk-subtotal" class="font-medium text-hue-ink">0đ</span>
+                        </div>
+                        <div class="w-full sm:w-80 flex justify-between text-gray-600">
+                            <span>Tổng tiền phí vận chuyển:</span>
+                            <span id="chk-shipping-fee" class="font-medium text-hue-ink">30.000đ</span>
+                        </div>
+                        <div class="w-full sm:w-80 flex justify-between text-emerald-700">
+                            <span>Tổng cộng Voucher giảm giá:</span>
+                            <span id="chk-voucher-discount" class="font-medium">-0đ</span>
+                        </div>
+                        <div class="w-full sm:w-80 flex justify-between items-baseline pt-2 border-t border-gray-200">
+                            <span class="font-bold text-hue-ink">Tổng thanh toán:</span>
+                            <span id="chk-grand-total" class="text-xl sm:text-2xl font-extrabold text-hue-red">0đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh chân trang cố định nút Đặt Hàng kiểu Shopee -->
+            <div class="bg-white px-5 py-3.5 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+                <p class="text-[11px] sm:text-xs text-gray-500 text-center sm:text-left">
+                    Nhấn <strong>"Đặt hàng"</strong> đồng nghĩa với việc bạn đồng ý tuân theo Điều khoản mua sắm của Quà Cố Đô Huế.
+                </p>
+                <button type="button" onclick="confirmShopeeOrder()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-hue-red to-red-700 hover:from-red-700 hover:to-hue-red text-white font-bold text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-hue-goldLight"></i> Đặt Hàng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL XÁC NHẬN ĐƠN HÀNG & THEO DÕI TRẠNG THÁI ==================== -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border-2 border-hue-gold overflow-hidden animate-fadeIn">
+            <div class="bg-gradient-to-r from-hue-purpleDark to-hue-purple p-6 text-center text-white border-b-2 border-hue-gold">
+                <div class="w-14 h-14 rounded-full bg-emerald-500 text-white mx-auto flex items-center justify-center shadow-lg mb-3">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-hue-goldLight">Đặt Hàng Thành Công!</h3>
+                <p class="text-xs text-amber-100/85 mt-1">Đơn hàng đã được cập nhật vào mục Đơn Mua của quý khách</p>
+            </div>
+            <div id="order-success-body" class="p-6 space-y-4 text-xs sm:text-sm">
+                <!-- Render bằng JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ĐƠN MUA CỦA TÔI (GIAO DIỆN CHUẨN SHOPEE) ==================== -->
+    <div id="orders-history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-2 sm:p-4">
+        <div class="bg-[#F5F5F5] w-full max-w-4xl rounded-xl shadow-2xl border border-gray-300 overflow-hidden max-h-[94vh] flex flex-col animate-fadeIn text-[#222]">
+            
+            <!-- Top bar đóng modal & tiêu đề nhẹ -->
+            <div class="bg-hue-purple text-white px-4 sm:px-6 py-3 flex items-center justify-between border-b border-hue-gold/60 shrink-0">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="receipt" class="w-5 h-5 text-hue-goldLight"></i>
+                    <span class="font-serif font-bold text-base sm:text-lg text-hue-goldLight">Đơn Mua Của Tôi</span>
+                </div>
+                <button type="button" onclick="closeOrdersHistoryModal()" aria-label="Đóng Đơn Mua" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 1. THANH 7 TAB TRẠNG THÁI ĐƠN HÀNG SHOPEE -->
+            <div class="bg-white border-b border-gray-200 overflow-x-auto shrink-0">
+                <div class="flex min-w-[680px]" id="shopee-order-tabs">
+                    <button type="button" onclick="switchOrderTab('all')" data-tab="all" class="shopee-tab-btn flex-1 py-3.5 px-2 text-center text-xs sm:text-sm font-medium border-b-2 border-[#ee4d2d] text-[#ee4d2d] transition cursor-pointer whitespace-nowrap">
+                        Tất cả
+                    </button>
+                    <button type="button" onclick="switchOrderTab('unpaid')" data-tab="unpaid" class="shopee-tab-btn flex-1 py-3.5 px-2 text-center text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#222] hover:text-[#ee4d2d] transition cursor-pointer whitespace-nowrap">
+                        Chờ thanh toán
+                    </button>
+                    <button type="button" onclick="switchOrderTab('shipping')" data-tab="shipping" class="shopee-tab-btn flex-1 py-3.5 px-2 text-center text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#222] hover:text-[#ee4d2d] transition cursor-pointer whitespace-nowrap">
+                        Vận chuyển
+                    </button>
+                    <button type="button" onclick="switchOrderTab('delivering')" data-tab="delivering" class="shopee-tab-btn flex-1 py-3.5 px-2 text-center text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#222] hover:text-[#ee4d2d] transition cursor-pointer whitespace-nowrap">
+                        Chờ giao hàng
+                    </button>
+                    <button type="button" onclick="switchOrderTab('completed')" data-tab="completed" class="shopee-tab-btn flex-1 py-3.5 px-2 text-center text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#222] hover:text-[#ee4d2d] transition cursor-pointer whitespace-nowrap">
+                        Hoàn thành
+                    </button>
+                    <button type="button" onclick="switchOrderTab('cancelled')" data-tab="cancelled" class="shopee-tab-btn flex-1 py-3.5 px-2 text-center text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#222] hover:text-[#ee4d2d] transition cursor-pointer whitespace-nowrap">
+                        Đã hủy
+                    </button>
+                    <button type="button" onclick="switchOrderTab('refund')" data-tab="refund" class="shopee-tab-btn flex-1 py-3.5 px-2 text-center text-xs sm:text-sm font-medium border-b-2 border-transparent text-[#222] hover:text-[#ee4d2d] transition cursor-pointer whitespace-nowrap">
+                        Trả hàng/Hoàn tiền
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. THANH TÌM KIẾM ĐƠN HÀNG SHOPEE -->
+            <div class="px-3 sm:px-4 pt-3 shrink-0">
+                <div class="relative flex items-center bg-[#eaeaea] rounded-[2px] px-3.5 py-2.5">
+                    <i data-lucide="search" class="w-4 h-4 text-[#757575] mr-3 shrink-0"></i>
+                    <input type="text" id="shopee-order-search" oninput="handleOrderSearch(this.value)" placeholder="Bạn có thể tìm kiếm theo tên Shop, ID đơn hàng hoặc Tên Sản phẩm" class="w-full bg-transparent text-xs sm:text-sm text-[#222] placeholder-[#757575] outline-none">
+                    <button type="button" id="clear-order-search" onclick="clearOrderSearchInput()" class="hidden text-xs text-gray-500 hover:text-[#222] ml-2 cursor-pointer">✕</button>
+                </div>
+            </div>
+
+            <!-- 3. DANH SÁCH THẺ ĐƠN HÀNG -->
+            <div id="orders-history-body" class="p-3 sm:p-4 overflow-y-auto space-y-3">
+                <!-- Render bằng JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NGĂN KÉO GIỎ HÀNG ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/60 backdrop-blur-xs">
+        <div class="bg-hue-cream w-full max-w-md h-full shadow-2xl border-l-2 border-hue-gold flex flex-col justify-between animate-fadeIn">
+            <div class="bg-hue-purple text-white px-5 py-4 flex items-center justify-between border-b-2 border-hue-gold">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-hue-goldLight"></i>
+                    <h3 class="font-serif text-lg font-bold text-hue-goldLight">Giỏ Hàng Đặc Sản Huế</h3>
+                </div>
+                <button type="button" onclick="toggleCartDrawer()" aria-label="Đóng giỏ hàng" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Render bằng JS -->
+            </div>
+
+            <div class="p-5 bg-white border-t border-hue-gold/30 space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-hue-ink/75">Tạm tính giỏ hàng:</span>
+                    <span id="cart-total" class="font-extrabold text-lg text-hue-red">0đ</span>
+                </div>
+                <button type="button" onclick="openCheckoutFromCart()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-hue-red to-red-700 hover:from-red-700 hover:to-hue-red text-white font-bold text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="credit-card" class="w-4 h-4 text-hue-goldLight"></i> Tiến Hành Thanh Toán
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TÌM KIẾM MOBILE ==================== -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/70 backdrop-blur-xs p-4 pt-20">
+        <div class="bg-white w-full max-w-lg rounded-2xl p-4 shadow-2xl border-2 border-hue-gold space-y-3 animate-fadeIn">
+            <div class="flex items-center justify-between">
+                <span class="font-serif font-bold text-hue-purple text-sm">Tìm Kiếm Đặc Sản Huế</span>
+                <button type="button" onclick="toggleSearchModal()" class="text-gray-400 hover:text-hue-ink p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-hue-purple absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" oninput="handleLiveSearch(this.value)" placeholder="Nhập tên món ăn, quà lưu niệm..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-hue-cream border border-hue-gold/50 focus:border-hue-purple outline-none text-sm">
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TRỢ LÝ ẢO TƯ VẤN QUÀ HUẾ ==================== -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+        <div id="chatbot-window" class="hidden flex-col w-80 sm:w-96 h-[420px] bg-hue-cream rounded-2xl shadow-2xl border-2 border-hue-gold overflow-hidden mb-3 animate-fadeIn">
+            <div class="bg-hue-purple text-white px-4 py-3 flex items-center justify-between border-b border-hue-gold">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-hue-gold text-hue-purpleDark flex items-center justify-center font-serif font-bold text-sm">Q</div>
+                    <div>
+                        <h4 class="font-bold text-xs sm:text-sm text-hue-goldLight">Trợ Lý Quà Cố Đô</h4>
+                        <span class="text-[10px] text-emerald-300 flex items-center gap-1">● Sẵn sàng tư vấn đặc sản</span>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleChatbot()" class="p-1 rounded-lg hover:bg-white/10 text-amber-100 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="chat-messages" class="flex-1 p-3.5 overflow-y-auto space-y-3 text-xs leading-relaxed">
+                <div class="flex gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-hue-purple text-hue-goldLight flex items-center justify-center shrink-0 text-xs font-bold">Q</div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-xs border border-hue-gold/30 text-hue-ink">
+                        Dạ xin chào quý khách! Em là trợ lý tư vấn của <strong>Quà Cố Đô Huế</strong>. Quý khách cần tìm đặc sản làm quà hay cần hỗ trợ đơn hàng ạ?
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-3 py-2 bg-hue-sand/70 border-t border-hue-gold/20 flex gap-1.5 overflow-x-auto">
+                <button type="button" onclick="sendQuickChat('Món nào bán chạy nhất?')" class="px-2.5 py-1 rounded-lg bg-white border border-hue-gold/40 text-[11px] font-medium text-hue-purple whitespace-nowrap cursor-pointer">🔥 Bán chạy nhất</button>
+                <button type="button" onclick="sendQuickChat('Có mã ưu đãi nào không?')" class="px-2.5 py-1 rounded-lg bg-white border border-hue-gold/40 text-[11px] font-medium text-hue-purple whitespace-nowrap cursor-pointer">🏷️ Mã ưu đãi</button>
+                <button type="button" onclick="sendQuickChat('Tư vấn hộp quà biếu')" class="px-2.5 py-1 rounded-lg bg-white border border-hue-gold/40 text-[11px] font-medium text-hue-purple whitespace-nowrap cursor-pointer">🎁 Quà biếu</button>
+            </div>
+
+            <form onsubmit="handleChatSubmit(event)" class="p-2.5 bg-white border-t border-hue-gold/30 flex gap-2">
+                <input type="text" id="chat-input" placeholder="Nhập câu hỏi của bạn..." class="flex-1 px-3 py-2 rounded-xl bg-hue-cream text-xs outline-none border border-hue-gold/30 focus:border-hue-purple">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-hue-purple text-hue-goldLight hover:bg-hue-purpleDark transition cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <button type="button" onclick="toggleChatbot()" aria-label="Trợ lý ảo" class="w-13 h-13 p-3.5 rounded-full bg-gradient-to-br from-hue-purple to-hue-purpleDark text-hue-goldLight border-2 border-hue-gold shadow-2xl hover:scale-105 transition flex items-center justify-center cursor-pointer">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- ==================== THÔNG BÁO TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 space-y-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    
+    <script src="script.js"></script>
+</body>
+</html>
